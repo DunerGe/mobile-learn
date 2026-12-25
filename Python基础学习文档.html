@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Python 基础学习文档</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+    :root {
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --bg-soft: #f6f8fa;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      max-width: 900px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--fg);
+      background: #fff;
+    }
+    h1, h2, h3, h4 { line-height: 1.35; font-weight: 650; margin-top: 1.8em; }
+    h1 {
+      margin-top: 0.4em;
+      font-size: 2em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.45em;
+      padding-bottom: 0.3em;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.15em; }
+    p, li { color: var(--fg); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      padding: 0.18em 0.4em;
+      border-radius: 5px;
+    }
+    pre {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    pre code { background: none; padding: 0; font-size: 0.86em; }
+    blockquote {
+      margin: 1em 0;
+      padding: 0.6em 1em;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+    }
+    blockquote p { margin: 0.25em 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1em 0;
+      font-size: 0.95em;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--bg-soft); font-weight: 600; }
+    tr:nth-child(even) td { background: #fbfcfd; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+    nav#TOC {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 22px;
+      margin: 1.5em 0 2em;
+    }
+    nav#TOC ul { margin: 0.3em 0; padding-left: 1.4em; }
+    nav#TOC > ul { padding-left: 0.2em; }
+    nav#TOC h2 { display: none; }
+    li { margin: 0.28em 0; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --bg-soft: #161b22;
+        --accent: #58a6ff;
+        --accent-soft: #121d2f;
+      }
+      body { background: #0d1117; }
+      tr:nth-child(even) td { background: #11161d; }
+    }
+    @media print {
+      body { max-width: none; padding: 0; font-size: 12pt; }
+      pre, table, blockquote { break-inside: avoid; }
+      nav#TOC { break-after: page; }
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#python-基础学习文档" id="toc-python-基础学习文档">Python
+基础学习文档</a>
+<ul>
+<li><a href="#目录" id="toc-目录">目录</a></li>
+<li><a href="#1-认识-python-与运行环境"
+id="toc-1-认识-python-与运行环境">1. 认识 Python 与运行环境</a></li>
+<li><a href="#2-变量与基本数据类型" id="toc-2-变量与基本数据类型">2.
+变量与基本数据类型</a></li>
+<li><a href="#3-运算符" id="toc-3-运算符">3. 运算符</a></li>
+<li><a href="#4-字符串" id="toc-4-字符串">4. 字符串</a></li>
+<li><a href="#5-列表元组字典集合" id="toc-5-列表元组字典集合">5.
+列表、元组、字典、集合</a></li>
+<li><a href="#6-流程控制" id="toc-6-流程控制">6. 流程控制</a></li>
+<li><a href="#7-函数" id="toc-7-函数">7. 函数</a></li>
+<li><a href="#8-模块与包" id="toc-8-模块与包">8. 模块与包</a></li>
+<li><a href="#9-文件读写" id="toc-9-文件读写">9. 文件读写</a></li>
+<li><a href="#10-异常处理" id="toc-10-异常处理">10. 异常处理</a></li>
+<li><a href="#11-面向对象基础" id="toc-11-面向对象基础">11.
+面向对象基础</a></li>
+<li><a href="#12-常用标准库" id="toc-12-常用标准库">12.
+常用标准库</a></li>
+<li><a href="#13-编程习惯与学习建议" id="toc-13-编程习惯与学习建议">13.
+编程习惯与学习建议</a></li>
+<li><a href="#14-练习题库" id="toc-14-练习题库">14. 练习题库</a></li>
+<li><a href="#附录速查表" id="toc-附录速查表">附录：速查表</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="python-基础学习文档">Python 基础学习文档</h1>
+<blockquote>
+<p>面向零基础初学者的 Python
+入门指南。建议边看边敲代码，每学完一章就动手实践。</p>
+</blockquote>
+<hr />
+<h2 id="目录">目录</h2>
+<ol type="1">
+<li><a href="#1-认识-python-与运行环境">认识 Python 与运行环境</a></li>
+<li><a href="#2-变量与基本数据类型">变量与基本数据类型</a></li>
+<li><a href="#3-运算符">运算符</a></li>
+<li><a href="#4-字符串">字符串</a></li>
+<li><a href="#5-列表元组字典集合">列表、元组、字典、集合</a></li>
+<li><a href="#6-流程控制">流程控制</a></li>
+<li><a href="#7-函数">函数</a></li>
+<li><a href="#8-模块与包">模块与包</a></li>
+<li><a href="#9-文件读写">文件读写</a></li>
+<li><a href="#10-异常处理">异常处理</a></li>
+<li><a href="#11-面向对象基础">面向对象基础</a></li>
+<li><a href="#12-常用标准库">常用标准库</a></li>
+<li><a href="#13-编程习惯与学习建议">编程习惯与学习建议</a></li>
+<li><a href="#14-练习题库">练习题库</a></li>
+</ol>
+<hr />
+<h2 id="1-认识-python-与运行环境">1. 认识 Python 与运行环境</h2>
+<h3 id="11-python-是什么">1.1 Python 是什么</h3>
+<p>Python
+是一门<strong>解释型、面向对象、动态类型</strong>的高级编程语言，以语法简洁、可读性强著称，广泛用于数据分析、人工智能、Web
+开发、自动化脚本等领域。</p>
+<h3 id="12-安装与验证">1.2 安装与验证</h3>
+<ol type="1">
+<li>到官网 <a href="https://www.python.org">https://www.python.org</a>
+下载安装包（推荐 3.10 以上版本）。</li>
+<li>安装时勾选 <strong>Add Python to PATH</strong>。</li>
+<li>打开终端（Windows 用 CMD/PowerShell，macOS/Linux 用
+Terminal），输入：</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">--version</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 或 macOS / Linux</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div>
+<p>看到类似 <code>Python 3.12.x</code> 即安装成功。</p>
+<h3 id="13-两种运行方式">1.3 两种运行方式</h3>
+<p><strong>方式一：交互式（REPL）</strong>——输入 <code>python</code>
+回车，进入逐行执行模式，适合做小实验。</p>
+<pre class="text"><code>&gt;&gt;&gt; 1 + 2
+3
+&gt;&gt;&gt; print(&quot;Hello, Python&quot;)
+Hello, Python</code></pre>
+<p><strong>方式二：脚本文件</strong>——新建
+<code>hello.py</code>，写入代码后运行：</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># hello.py</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Hello, Python!&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> hello.py</span></code></pre></div>
+<h3 id="14-第一个程序与注释">1.4 第一个程序与注释</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 这是单行注释，Python 会忽略它</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Hello, World!&quot;</span>)   <span class="co"># 打印文本</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">这是多行注释（本质是字符串），</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">常用于函数或模块的说明文档。</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;</span></span></code></pre></div>
+<p><strong>缩进</strong>是 Python 的语法核心：用 4
+个空格表示代码块，<strong>混用 Tab 和空格会报错</strong>。</p>
+<hr />
+<h2 id="2-变量与基本数据类型">2. 变量与基本数据类型</h2>
+<h3 id="21-变量">2.1 变量</h3>
+<p>变量不需要声明类型，直接赋值即可创建，名字遵循「字母/数字/下划线，不能以数字开头，区分大小写」。</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="st">&quot;小明&quot;</span>          <span class="co"># 字符串</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">18</span>               <span class="co"># 整数</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>height <span class="op">=</span> <span class="fl">1.75</span>          <span class="co"># 浮点数</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>is_student <span class="op">=</span> <span class="va">True</span>      <span class="co"># 布尔值</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name, age, height, is_student)</span></code></pre></div>
+<h3 id="22-四种基础类型">2.2 四种基础类型</h3>
+<table>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>关键字</th>
+<th>示例</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>整数</td>
+<td><code>int</code></td>
+<td><code>10</code>, <code>-3</code>, <code>0</code></td>
+<td>任意精度</td>
+</tr>
+<tr class="even">
+<td>浮点数</td>
+<td><code>float</code></td>
+<td><code>3.14</code>, <code>1e-5</code></td>
+<td>小数，注意精度问题</td>
+</tr>
+<tr class="odd">
+<td>字符串</td>
+<td><code>str</code></td>
+<td><code>"abc"</code>, <code>'xyz'</code></td>
+<td>单双引号均可</td>
+</tr>
+<tr class="even">
+<td>布尔值</td>
+<td><code>bool</code></td>
+<td><code>True</code>, <code>False</code></td>
+<td>首字母大写</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="dv">10</span>))        <span class="co"># &lt;class &#39;int&#39;&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="fl">3.14</span>))      <span class="co"># &lt;class &#39;float&#39;&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">&quot;hello&quot;</span>))   <span class="co"># &lt;class &#39;str&#39;&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="va">True</span>))      <span class="co"># &lt;class &#39;bool&#39;&gt;</span></span></code></pre></div>
+<h3 id="23-类型转换">2.3 类型转换</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(<span class="st">&quot;42&quot;</span>))       <span class="co"># 字符串 -&gt; 整数：42</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">float</span>(<span class="st">&quot;3.14&quot;</span>))   <span class="co"># 字符串 -&gt; 浮点数：3.14</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">str</span>(<span class="dv">100</span>))        <span class="co"># 整数 -&gt; 字符串：&quot;100&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">bool</span>(<span class="dv">0</span>))         <span class="co"># 0 -&gt; False</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">bool</span>(<span class="st">&quot;&quot;</span>))        <span class="co"># 空字符串 -&gt; False</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">bool</span>(<span class="st">&quot;abc&quot;</span>))     <span class="co"># 非空字符串 -&gt; True</span></span></code></pre></div>
+<blockquote>
+<p>注意：<code>int("abc")</code>
+会报错，因为内容不是数字。转换前要确保数据合法。</p>
+</blockquote>
+<h3 id="24-输入与输出">2.4 输入与输出</h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>username <span class="op">=</span> <span class="bu">input</span>(<span class="st">&quot;请输入你的名字：&quot;</span>)   <span class="co"># input 返回的都是字符串</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;你好，</span><span class="sc">{</span>username<span class="sc">}</span><span class="ss">！&quot;</span>)           <span class="co"># f-string 格式化输出</span></span></code></pre></div>
+<hr />
+<h2 id="3-运算符">3. 运算符</h2>
+<h3 id="31-算术运算符">3.1 算术运算符</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">+</span> <span class="dv">3</span>)    <span class="co"># 10</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">-</span> <span class="dv">3</span>)    <span class="co"># 4</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">*</span> <span class="dv">3</span>)    <span class="co"># 21</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">/</span> <span class="dv">3</span>)    <span class="co"># 2.3333...  除法结果总是浮点数</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">//</span> <span class="dv">3</span>)   <span class="co"># 2          整除（向下取整）</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">7</span> <span class="op">%</span> <span class="dv">3</span>)    <span class="co"># 1          取余</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span> <span class="op">**</span> <span class="dv">10</span>)  <span class="co"># 1024       幂运算</span></span></code></pre></div>
+<h3 id="32-比较与逻辑运算符">3.2 比较与逻辑运算符</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="op">&gt;</span> <span class="dv">3</span>)          <span class="co"># True</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="op">==</span> <span class="dv">5</span>)         <span class="co"># True（相等用 ==，赋值用 =）</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="op">!=</span> <span class="dv">3</span>)         <span class="co"># True</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 逻辑运算符：and / or / not</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="va">True</span> <span class="kw">and</span> <span class="va">False</span>) <span class="co"># False</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="va">True</span> <span class="kw">or</span> <span class="va">False</span>)  <span class="co"># True</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> <span class="va">True</span>)       <span class="co"># False</span></span></code></pre></div>
+<h3 id="33-赋值运算符">3.3 赋值运算符</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">+=</span> <span class="dv">5</span>    <span class="co"># 等价于 x = x + 5</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">-=</span> <span class="dv">3</span>    <span class="co"># x = x - 3</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">*=</span> <span class="dv">2</span>    <span class="co"># x = x * 2</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">/=</span> <span class="dv">4</span>    <span class="co"># x = x / 4</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<h3 id="34-成员与身份运算">3.4 成员与身份运算</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;a&quot;</span> <span class="kw">in</span> <span class="st">&quot;abc&quot;</span>)       <span class="co"># True   成员判断</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span> <span class="kw">not</span> <span class="kw">in</span> [<span class="dv">2</span>, <span class="dv">3</span>])    <span class="co"># True</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="kw">is</span> <span class="va">None</span>)          <span class="co"># False  身份判断</span></span></code></pre></div>
+<hr />
+<h2 id="4-字符串">4. 字符串</h2>
+<h3 id="41-定义与拼接">4.1 定义与拼接</h3>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> <span class="st">&quot;Hello&quot;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> <span class="st">&#39;World&#39;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s1 <span class="op">+</span> <span class="st">&quot; &quot;</span> <span class="op">+</span> s2)     <span class="co"># 拼接</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Ha&quot;</span> <span class="op">*</span> <span class="dv">3</span>)          <span class="co"># 重复：HaHaHa</span></span></code></pre></div>
+<h3 id="42-索引与切片">4.2 索引与切片</h3>
+<p>字符串索引从 <code>0</code> 开始，负数表示倒数。</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">&quot;Python&quot;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[<span class="dv">0</span>])      <span class="co"># P</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[<span class="op">-</span><span class="dv">1</span>])     <span class="co"># n</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[<span class="dv">1</span>:<span class="dv">4</span>])    <span class="co"># yth    左闭右开 [1, 4)</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[:<span class="dv">3</span>])     <span class="co"># Pyt    从头到索引 3（不含）</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[<span class="dv">3</span>:])     <span class="co"># hon    从索引 3 到结尾</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[::<span class="op">-</span><span class="dv">1</span>])   <span class="co"># nohtyP 反转字符串</span></span></code></pre></div>
+<h3 id="43-常用方法">4.3 常用方法</h3>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">&quot;  Hello, Python  &quot;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text.strip())            <span class="co"># 去除首尾空白</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text.upper())            <span class="co"># 转大写</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text.lower())            <span class="co"># 转小写</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;hello&quot;</span>.replace(<span class="st">&quot;l&quot;</span>, <span class="st">&quot;L&quot;</span>))  <span class="co"># heLLo</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;a,b,c&quot;</span>.split(<span class="st">&quot;,&quot;</span>))      <span class="co"># [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span>.join([<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>]))  <span class="co"># a-b-c</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;abc&quot;</span>.startswith(<span class="st">&quot;a&quot;</span>))   <span class="co"># True</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;abc&quot;</span>.find(<span class="st">&quot;b&quot;</span>))         <span class="co"># 1（找不到返回 -1）</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;abc&quot;</span>.isdigit())         <span class="co"># False</span></span></code></pre></div>
+<h3 id="44-格式化f-string推荐">4.4 格式化：f-string（推荐）</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="st">&quot;小明&quot;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="fl">95.5</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> 的分数是 </span><span class="sc">{</span>score<span class="sc">:.1f}</span><span class="ss">&quot;</span>)   <span class="co"># 小明 的分数是 95.5</span></span></code></pre></div>
+<hr />
+<h2 id="5-列表元组字典集合">5. 列表、元组、字典、集合</h2>
+<h3 id="51-列表-list有序可变">5.1 列表 list（有序、可变）</h3>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="op">=</span> [<span class="st">&quot;苹果&quot;</span>, <span class="st">&quot;香蕉&quot;</span>, <span class="st">&quot;橙子&quot;</span>]</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruits[<span class="dv">0</span>])          <span class="co"># 苹果</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>fruits.append(<span class="st">&quot;葡萄&quot;</span>)     <span class="co"># 末尾添加</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>fruits.insert(<span class="dv">1</span>, <span class="st">&quot;梨&quot;</span>)    <span class="co"># 指定位置插入</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>fruits.remove(<span class="st">&quot;香蕉&quot;</span>)     <span class="co"># 删除指定元素</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>last <span class="op">=</span> fruits.pop()       <span class="co"># 弹出末尾元素</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(fruits))        <span class="co"># 长度</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fruits)             <span class="co"># 查看结果</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;苹果&quot;</span> <span class="kw">in</span> fruits)   <span class="co"># 成员判断</span></span></code></pre></div>
+<p><strong>遍历列表：</strong></p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, fruit <span class="kw">in</span> <span class="bu">enumerate</span>(fruits):</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i, fruit)</span></code></pre></div>
+<p><strong>列表推导式（重点）：</strong></p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> [n <span class="op">*</span> n <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>)]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squares)            <span class="co"># [1, 4, 9, 16, 25]</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>evens <span class="op">=</span> [n <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>]</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(evens)              <span class="co"># [0, 2, 4, 6, 8]</span></span></code></pre></div>
+<h3 id="52-元组-tuple有序不可变">5.2 元组 tuple（有序、不可变）</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>point <span class="op">=</span> (<span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> point              <span class="co"># 解包</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, y)               <span class="co"># 3 5</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># point[0] = 10           # 报错：元组不可修改</span></span></code></pre></div>
+<h3 id="53-字典-dict键值对">5.3 字典 dict（键值对）</h3>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>student <span class="op">=</span> {<span class="st">&quot;name&quot;</span>: <span class="st">&quot;小明&quot;</span>, <span class="st">&quot;age&quot;</span>: <span class="dv">18</span>, <span class="st">&quot;score&quot;</span>: <span class="dv">95</span>}</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(student[<span class="st">&quot;name&quot;</span>])          <span class="co"># 小明</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>student[<span class="st">&quot;age&quot;</span>] <span class="op">=</span> <span class="dv">19</span>             <span class="co"># 修改</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>student[<span class="st">&quot;city&quot;</span>] <span class="op">=</span> <span class="st">&quot;北京&quot;</span>        <span class="co"># 新增</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(student.get(<span class="st">&quot;gender&quot;</span>, <span class="st">&quot;未知&quot;</span>))  <span class="co"># 安全取值，键不存在返回默认值</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> student.items():</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(key, <span class="st">&quot;=&quot;</span>, value)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(student.keys())           <span class="co"># 所有键</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(student.values())         <span class="co"># 所有值</span></span></code></pre></div>
+<h3 id="54-集合-set无序去重">5.4 集合 set（无序、去重）</h3>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>nums <span class="op">=</span> {<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>}</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(nums)                     <span class="co"># {1, 2, 3}  自动去重</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> {<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>}</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> {<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>}</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">&amp;</span> b)                    <span class="co"># 交集 {2, 3}</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">|</span> b)                    <span class="co"># 并集 {1, 2, 3, 4}</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">-</span> b)                    <span class="co"># 差集 {1}</span></span></code></pre></div>
+<h3 id="55-四大容器对比">5.5 四大容器对比</h3>
+<table>
+<thead>
+<tr class="header">
+<th>容器</th>
+<th>有序</th>
+<th>可变</th>
+<th>元素可重复</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>list</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>存储序列数据</td>
+</tr>
+<tr class="even">
+<td>tuple</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+<td>固定结构的数据</td>
+</tr>
+<tr class="odd">
+<td>dict</td>
+<td>✅(3.7+)</td>
+<td>✅</td>
+<td>键不可重复</td>
+<td>键值映射</td>
+</tr>
+<tr class="even">
+<td>set</td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+<td>去重、集合运算</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-流程控制">6. 流程控制</h2>
+<h3 id="61-条件判断-if">6.1 条件判断 if</h3>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>score <span class="op">=</span> <span class="dv">85</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> score <span class="op">&gt;=</span> <span class="dv">90</span>:</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;优秀&quot;</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> score <span class="op">&gt;=</span> <span class="dv">60</span>:</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;及格&quot;</span>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;不及格&quot;</span>)</span></code></pre></div>
+<h3 id="62-for-循环">6.2 for 循环</h3>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 遍历 range</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):        <span class="co"># 0,1,2,3,4</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 遍历字符串</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ch <span class="kw">in</span> <span class="st">&quot;hi&quot;</span>:</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(ch)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 遍历列表并累加</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]:</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> n</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total)              <span class="co"># 10</span></span></code></pre></div>
+<p><strong>break 与 continue：</strong></p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">==</span> <span class="dv">3</span>:</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span>   <span class="co"># 跳过本次循环</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">==</span> <span class="dv">6</span>:</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span>      <span class="co"># 结束整个循环</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)       <span class="co"># 输出 0 1 2 4 5</span></span></code></pre></div>
+<h3 id="63-while-循环">6.3 while 循环</h3>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> count <span class="op">&lt;</span> <span class="dv">3</span>:</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;count =&quot;</span>, count)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    count <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div>
+<h3 id="64-其他控制语句">6.4 其他控制语句</h3>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 三元表达式</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>status <span class="op">=</span> <span class="st">&quot;成年&quot;</span> <span class="cf">if</span> age <span class="op">&gt;=</span> <span class="dv">18</span> <span class="cf">else</span> <span class="st">&quot;未成年&quot;</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(status)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="co"># for-else：循环正常结束（未被 break）时执行 else</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>]:</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;全是偶数&quot;</span>)</span></code></pre></div>
+<hr />
+<h2 id="7-函数">7. 函数</h2>
+<h3 id="71-定义与调用">7.1 定义与调用</h3>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> greet(name):</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;向指定的人问好&quot;&quot;&quot;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f&quot;你好，</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">！&quot;</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>msg <span class="op">=</span> greet(<span class="st">&quot;小明&quot;</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(msg)          <span class="co"># 你好，小明！</span></span></code></pre></div>
+<h3 id="72-默认参数与关键字参数">7.2 默认参数与关键字参数</h3>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(a, b<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">+</span> b</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(add(<span class="dv">5</span>))            <span class="co"># 15   使用默认 b=10</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(add(<span class="dv">5</span>, <span class="dv">20</span>))        <span class="co"># 25</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(add(b<span class="op">=</span><span class="dv">1</span>, a<span class="op">=</span><span class="dv">2</span>))     <span class="co"># 3    关键字参数</span></span></code></pre></div>
+<h3 id="73-可变参数">7.3 可变参数</h3>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sum_all(<span class="op">*</span>args):</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;接收任意多个数字求和&quot;&quot;&quot;</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(args)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sum_all(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))      <span class="co"># 6</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(<span class="op">**</span>kwargs):</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;接收任意多个关键字参数&quot;&quot;&quot;</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k, v <span class="kw">in</span> kwargs.items():</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(k, <span class="st">&quot;=&quot;</span>, v)</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>show(name<span class="op">=</span><span class="st">&quot;小明&quot;</span>, age<span class="op">=</span><span class="dv">18</span>)</span></code></pre></div>
+<h3 id="74-变量作用域">7.4 变量作用域</h3>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span>                 <span class="co"># 全局变量</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> func():</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> x           <span class="co"># 声明使用全局变量</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>func()</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)               <span class="co"># 20</span></span></code></pre></div>
+<blockquote>
+<p>一般建议<strong>少用
+global</strong>，优先通过参数传入、返回值传出。</p>
+</blockquote>
+<h3 id="75-lambda-匿名函数">7.5 lambda 匿名函数</h3>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>square <span class="op">=</span> <span class="kw">lambda</span> x: x <span class="op">*</span> x</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(square(<span class="dv">5</span>))                       <span class="co"># 25</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>nums <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>nums.sort(key<span class="op">=</span><span class="kw">lambda</span> n: n)            <span class="co"># 常用于排序的 key</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(nums)                            <span class="co"># [1, 2, 3]</span></span></code></pre></div>
+<hr />
+<h2 id="8-模块与包">8. 模块与包</h2>
+<h3 id="81-导入模块">8.1 导入模块</h3>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.sqrt(<span class="dv">16</span>))          <span class="co"># 4.0</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> pi</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pi)                     <span class="co"># 3.14159...</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math <span class="im">as</span> m</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m.floor(<span class="fl">3.7</span>))           <span class="co"># 3</span></span></code></pre></div>
+<h3 id="82-自定义模块">8.2 自定义模块</h3>
+<p>新建 <code>myutils.py</code>：</p>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> double(n):</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> n <span class="op">*</span> <span class="dv">2</span></span></code></pre></div>
+<p>在另一个文件中：</p>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> myutils <span class="im">import</span> double</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(double(<span class="dv">8</span>))              <span class="co"># 16</span></span></code></pre></div>
+<h3 id="83-包分包管理">8.3 包（分包管理）</h3>
+<pre><code>myproject/
+├── main.py
+└── utils/
+    ├── __init__.py
+    └── tools.py</code></pre>
+<p><code>__init__.py</code> 可以是空文件，用于标识目录为包。</p>
+<h3 id="84-if-__name__--__main__">8.4
+<code>if __name__ == "__main__"</code></h3>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run():</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;执行主逻辑&quot;</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    run()</span></code></pre></div>
+<p>含义：只有<strong>直接运行该文件</strong>时才执行
+<code>run()</code>；被别的文件 <code>import</code> 时不执行。</p>
+<hr />
+<h2 id="9-文件读写">9. 文件读写</h2>
+<h3 id="91-读取文件">9.1 读取文件</h3>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># with 会自动关闭文件，推荐</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;data.txt&quot;</span>, <span class="st">&quot;r&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> f:</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(line.strip())</span></code></pre></div>
+<h3 id="92-写入文件">9.2 写入文件</h3>
+<div class="sourceCode" id="cb40"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;output.txt&quot;</span>, <span class="st">&quot;w&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    f.write(<span class="st">&quot;第一行</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    f.write(<span class="st">&quot;第二行</span><span class="ch">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<h3 id="93-模式说明">9.3 模式说明</h3>
+<table>
+<thead>
+<tr class="header">
+<th>模式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"r"</code></td>
+<td>只读（默认），文件不存在会报错</td>
+</tr>
+<tr class="even">
+<td><code>"w"</code></td>
+<td>写入，会清空原内容</td>
+</tr>
+<tr class="odd">
+<td><code>"a"</code></td>
+<td>追加，不清空原内容</td>
+</tr>
+<tr class="even">
+<td><code>"rb"</code> / <code>"wb"</code></td>
+<td>二进制读写（图片、视频等）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-异常处理">10. 异常处理</h2>
+<h3 id="101-基本结构">10.1 基本结构</h3>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    num <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;请输入整数：&quot;</span>))</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="dv">10</span> <span class="op">/</span> num)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;输入的不是有效整数！&quot;</span>)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ZeroDivisionError</span>:</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;不能除以 0！&quot;</span>)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;没有异常时执行&quot;</span>)</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;无论是否异常都会执行&quot;</span>)</span></code></pre></div>
+<h3 id="102-捕获通用异常">10.2 捕获通用异常</h3>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    risky()</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;出错了：&quot;</span>, e)</span></code></pre></div>
+<h3 id="103-抛出异常">10.3 抛出异常</h3>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> set_age(age):</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> age <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;年龄不能为负数&quot;</span>)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;年龄设为&quot;</span>, age)</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    set_age(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> e:</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(e)</span></code></pre></div>
+<hr />
+<h2 id="11-面向对象基础">11. 面向对象基础</h2>
+<h3 id="111-类与对象">11.1 类与对象</h3>
+<div class="sourceCode" id="cb44"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Person:</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    species <span class="op">=</span> <span class="st">&quot;人类&quot;</span>              <span class="co"># 类属性，所有实例共享</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name, age):  <span class="co"># 构造函数</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.name <span class="op">=</span> name            <span class="co"># 实例属性</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.age <span class="op">=</span> age</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> greet(<span class="va">self</span>):                <span class="co"># 方法</span></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f&quot;我是 </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>name<span class="sc">}</span><span class="ss">，今年 </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>age<span class="sc">}</span><span class="ss"> 岁&quot;</span></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):              <span class="co"># print 时展示的内容</span></span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f&quot;Person(</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>name<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>age<span class="sc">}</span><span class="ss">)&quot;</span></span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> Person(<span class="st">&quot;小明&quot;</span>, <span class="dv">18</span>)              <span class="co"># 创建对象</span></span>
+<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p.greet())                    <span class="co"># 我是 小明，今年 18 岁</span></span>
+<span id="cb44-16"><a href="#cb44-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p.species)                    <span class="co"># 人类</span></span>
+<span id="cb44-17"><a href="#cb44-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p)                            <span class="co"># Person(小明, 18)</span></span></code></pre></div>
+<h3 id="112-继承">11.2 继承</h3>
+<div class="sourceCode" id="cb45"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Student(Person):</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name, age, school):</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>(name, age)  <span class="co"># 调用父类构造方法</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.school <span class="op">=</span> school</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> greet(<span class="va">self</span>):                 <span class="co"># 重写方法</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">super</span>().greet() <span class="op">+</span> <span class="ss">f&quot;，就读于 </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>school<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> Student(<span class="st">&quot;小红&quot;</span>, <span class="dv">17</span>, <span class="st">&quot;第一中学&quot;</span>)</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s.greet())                     <span class="co"># 我是 小红，今年 17 岁，就读于 第一中学</span></span></code></pre></div>
+<h3 id="113-私有属性">11.3 私有属性</h3>
+<div class="sourceCode" id="cb46"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Account:</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, balance):</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.__balance <span class="op">=</span> balance     <span class="co"># 双下划线开头：约定为私有属性</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> deposit(<span class="va">self</span>, amount):</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> amount <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.__balance <span class="op">+=</span> amount</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_balance(<span class="va">self</span>):</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.__balance</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>acct <span class="op">=</span> Account(<span class="dv">100</span>)</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>acct.deposit(<span class="dv">50</span>)</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(acct.get_balance())            <span class="co"># 150</span></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a><span class="co"># print(acct.__balance)              # 报错：无法直接访问</span></span></code></pre></div>
+<hr />
+<h2 id="12-常用标准库">12. 常用标准库</h2>
+<div class="sourceCode" id="cb47"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># math：数学函数</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.pi)              <span class="co"># 3.1415...</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.ceil(<span class="fl">2.1</span>))       <span class="co"># 3</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="co"># random：随机数</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(random.randint(<span class="dv">1</span>, <span class="dv">10</span>))    <span class="co"># 1~10 随机整数</span></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(random.choice([<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>]))</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a><span class="co"># datetime：日期时间</span></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timedelta</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>now <span class="op">=</span> datetime.now()</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(now)</span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(now <span class="op">+</span> timedelta(days<span class="op">=</span><span class="dv">7</span>))  <span class="co"># 7 天后</span></span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a><span class="co"># os / pathlib：路径操作</span></span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> Path(<span class="st">&quot;data.txt&quot;</span>)</span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p.exists())              <span class="co"># 是否存在</span></span>
+<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p.suffix)                <span class="co"># .txt</span></span>
+<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a><span class="co"># json：数据序列化</span></span>
+<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb47-25"><a href="#cb47-25" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {<span class="st">&quot;name&quot;</span>: <span class="st">&quot;小明&quot;</span>, <span class="st">&quot;age&quot;</span>: <span class="dv">18</span>}</span>
+<span id="cb47-26"><a href="#cb47-26" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> json.dumps(data, ensure_ascii<span class="op">=</span><span class="va">False</span>)   <span class="co"># 字典 -&gt; JSON 字符串</span></span>
+<span id="cb47-27"><a href="#cb47-27" aria-hidden="true" tabindex="-1"></a>obj <span class="op">=</span> json.loads(text)                        <span class="co"># JSON 字符串 -&gt; 字典</span></span>
+<span id="cb47-28"><a href="#cb47-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text, obj)</span></code></pre></div>
+<hr />
+<h2 id="13-编程习惯与学习建议">13. 编程习惯与学习建议</h2>
+<h3 id="131-命名与风格">13.1 命名与风格</h3>
+<ul>
+<li>变量/函数：<code>snake_case</code>（如
+<code>user_name</code>、<code>get_total</code>）</li>
+<li>类名：<code>PascalCase</code>（如 <code>UserManager</code>）</li>
+<li>常量：<code>UPPER_CASE</code>（如 <code>MAX_SIZE</code>）</li>
+<li>常量函数、变量保持语义清晰，避免
+<code>a</code>、<code>b</code>、<code>x1</code> 这类无意义命名。</li>
+</ul>
+<h3 id="132-推荐工具">13.2 推荐工具</h3>
+<ul>
+<li>编辑器：<strong>VS Code</strong>（安装 Python 扩展）或
+<strong>PyCharm</strong>。</li>
+<li>格式化与检查：<code>black</code>（格式化）、<code>ruff</code>（静态检查）。</li>
+<li>调试：在 VS Code 中打断点、单步执行，比满屏 <code>print</code>
+更高效。</li>
+</ul>
+<h3 id="133-学习路线">13.3 学习路线</h3>
+<ol type="1">
+<li><strong>基础语法</strong>：变量、运算、条件、循环、函数（本文件第
+1~7 章）。</li>
+<li><strong>容器与文件</strong>：列表 / 字典 / 文件读写 / 异常。</li>
+<li><strong>面向对象</strong>：类、继承、封装。</li>
+<li><strong>标准库与第三方库</strong>：<code>json</code>、<code>datetime</code>、<code>requests</code>、<code>pandas</code>
+等。</li>
+<li><strong>项目实践</strong>：命令行小工具 → 爬虫/数据统计 → Web
+应用。</li>
+</ol>
+<h3 id="134-三条避坑提醒">13.4 三条避坑提醒</h3>
+<ol type="1">
+<li><strong>缩进错误</strong>是最常见的新手错误，统一使用 4
+个空格。</li>
+<li><strong>整数除法 <code>/</code> 返回浮点数</strong>，要整除用
+<code>//</code>。</li>
+<li><strong>可变对象默认参数陷阱</strong>：</li>
+</ol>
+<div class="sourceCode" id="cb48"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 错误写法：默认列表会被所有调用共享</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bad(item, box<span class="op">=</span>[]):</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>    box.append(item)</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> box</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 正确写法</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> good(item, box<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> box <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>        box <span class="op">=</span> []</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>    box.append(item)</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> box</span></code></pre></div>
+<hr />
+<h2 id="14-练习题库">14. 练习题库</h2>
+<p>建议独立完成后再看参考答案。</p>
+<h3 id="练习-1温度转换">练习 1：温度转换</h3>
+<p>输入摄氏温度，输出华氏温度。公式：<code>F = C * 9 / 5 + 32</code>。</p>
+<div class="sourceCode" id="cb49"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">&quot;请输入摄氏温度：&quot;</span>))</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;华氏温度为：</span><span class="sc">{</span>c <span class="op">*</span> <span class="dv">9</span> <span class="op">/</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">32</span><span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<h3 id="练习-2判断奇偶">练习 2：判断奇偶</h3>
+<p>判断一个整数是奇数还是偶数。</p>
+<div class="sourceCode" id="cb50"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;请输入整数：&quot;</span>))</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;偶数&quot;</span> <span class="cf">if</span> n <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">&quot;奇数&quot;</span>)</span></code></pre></div>
+<h3 id="练习-3求-1-到-100-的和">练习 3：求 1 到 100 的和</h3>
+<div class="sourceCode" id="cb51"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">101</span>)))    <span class="co"># 5050</span></span></code></pre></div>
+<h3 id="练习-4统计单词出现次数">练习 4：统计单词出现次数</h3>
+<p>给定一句话，统计每个单词出现的次数。</p>
+<div class="sourceCode" id="cb52"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>sentence <span class="op">=</span> <span class="st">&quot;the cat and the dog and the bird&quot;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> {}</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> sentence.split():</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>    counts[word] <span class="op">=</span> counts.get(word, <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(counts)   <span class="co"># {&#39;the&#39;: 3, &#39;cat&#39;: 1, &#39;and&#39;: 2, &#39;dog&#39;: 1, &#39;bird&#39;: 1}</span></span></code></pre></div>
+<h3 id="练习-5筛选闰年">练习 5：筛选闰年</h3>
+<p>输出 2000 到 2025 年之间的所有闰年（能被 4 整除且不能被 100
+整除，或能被 400 整除）。</p>
+<div class="sourceCode" id="cb53"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>leaps <span class="op">=</span> [</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>    y <span class="cf">for</span> y <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>, <span class="dv">2026</span>)</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (y <span class="op">%</span> <span class="dv">4</span> <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> y <span class="op">%</span> <span class="dv">100</span> <span class="op">!=</span> <span class="dv">0</span>) <span class="kw">or</span> y <span class="op">%</span> <span class="dv">400</span> <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(leaps)</span></code></pre></div>
+<h3 id="练习-6用类实现银行账户">练习 6：用类实现银行账户</h3>
+<p>实现存款、取款（余额不足时报错），并打印余额。</p>
+<div class="sourceCode" id="cb54"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BankAccount:</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, balance<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.balance <span class="op">=</span> balance</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> deposit(<span class="va">self</span>, amount):</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.balance <span class="op">+=</span> amount</span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> withdraw(<span class="va">self</span>, amount):</span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> amount <span class="op">&gt;</span> <span class="va">self</span>.balance:</span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;余额不足&quot;</span>)</span>
+<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.balance <span class="op">-=</span> amount</span>
+<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-13"><a href="#cb54-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__str__</span>(<span class="va">self</span>):</span>
+<span id="cb54-14"><a href="#cb54-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f&quot;当前余额：</span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>balance<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb54-15"><a href="#cb54-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-16"><a href="#cb54-16" aria-hidden="true" tabindex="-1"></a>acct <span class="op">=</span> BankAccount(<span class="dv">100</span>)</span>
+<span id="cb54-17"><a href="#cb54-17" aria-hidden="true" tabindex="-1"></a>acct.deposit(<span class="dv">50</span>)</span>
+<span id="cb54-18"><a href="#cb54-18" aria-hidden="true" tabindex="-1"></a>acct.withdraw(<span class="dv">30</span>)</span>
+<span id="cb54-19"><a href="#cb54-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(acct)        <span class="co"># 当前余额：120</span></span></code></pre></div>
+<hr />
+<h2 id="附录速查表">附录：速查表</h2>
+<table>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>代码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>打印</td>
+<td><code>print("hi")</code></td>
+</tr>
+<tr class="even">
+<td>输入</td>
+<td><code>s = input("提示：")</code></td>
+</tr>
+<tr class="odd">
+<td>类型转换</td>
+<td><code>int(s)</code> / <code>float(s)</code> /
+<code>str(n)</code></td>
+</tr>
+<tr class="even">
+<td>条件</td>
+<td><code>if x &gt; 0: ... elif ...: ... else: ...</code></td>
+</tr>
+<tr class="odd">
+<td>循环</td>
+<td><code>for i in range(n):</code> / <code>while cond:</code></td>
+</tr>
+<tr class="even">
+<td>函数</td>
+<td><code>def f(a, b=1): return a + b</code></td>
+</tr>
+<tr class="odd">
+<td>列表推导</td>
+<td><code>[x*x for x in nums if x &gt; 0]</code></td>
+</tr>
+<tr class="even">
+<td>字典取值</td>
+<td><code>d.get("key", 默认值)</code></td>
+</tr>
+<tr class="odd">
+<td>字符串格式化</td>
+<td><code>f"{name} {score:.1f}"</code></td>
+</tr>
+<tr class="even">
+<td>文件读写</td>
+<td><code>with open("a.txt", "w", encoding="utf-8") as f:</code></td>
+</tr>
+<tr class="odd">
+<td>异常捕获</td>
+<td><code>try: ... except Exception as e: ...</code></td>
+</tr>
+<tr class="even">
+<td>类定义</td>
+<td><code>class A: def __init__(self, x): self.x = x</code></td>
+</tr>
+<tr class="odd">
+<td>导入模块</td>
+<td><code>import math</code> / <code>from math import sqrt</code></td>
+</tr>
+<tr class="even">
+<td>启动主逻辑</td>
+<td><code>if __name__ == "__main__":</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>祝你学习顺利！遇到问题善用 <code>help(函数名)</code> 和官方文档 <a
+href="https://docs.python.org/zh-cn/3/">https://docs.python.org/zh-cn/3/</a>。</p>
+</body>
+</html>
